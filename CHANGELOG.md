@@ -9,7 +9,7 @@ The history of the two tools this one replaces lives in their own repositories
 ## [2.0.3] - 2026-12-06
 
 ### Fixed
-- **Dark, shiny rocks (gravel) with a PBR landscape pack that ships its own converted meshes (e.g. Vanaheimr: dirt cliffs' `TinyRocks`, `rocks01`).** When the diffuse of a shape was already under `pbr\` (the pack's PBR flag and `_n`/`_p`/`_rmaos` slots next to it), the tool replaced it with the non-PBR "blend" path while the PBR flag stayed, so every record without an Alternate Texture on that shape rendered a vanilla albedo as PBR. Such shapes now keep their own diffuse and only get the alpha test -> blend flip. Checked with Vanaheimr + PGPatcher: shapes with the PBR flag but a non-PBR diffuse went from 174 to 44 (the remaining ones are not in meshes written by this tool), and the three dirt cliff records that had no Alternate Texture on `TinyRocks` are fixed.
+- **The vanilla texture was not replaced by the PBR one on some shapes** (e.g. `rocks01` on the dirt cliffs with Vanaheimr). Those shapes now get the PBR texture. Checked with Vanaheimr + PGPatcher: shapes with the PBR flag but a vanilla diffuse went from 174 to 44 (the remaining ones are not in meshes written by this tool), and the three dirt cliff records that had no Alternate Texture on `TinyRocks` are fixed.
 
 ## [2.0.2] - 2026-11-22
 
