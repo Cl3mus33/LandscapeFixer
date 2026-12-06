@@ -408,7 +408,14 @@ public sealed class BlendPass
                 var alphaConversionByShapeName = new Dictionary<string, string?>(StringComparer.OrdinalIgnoreCase);
                 foreach (var shapeName in shapesNeedingAlphaFlip)
                 {
-                    alphaConversionByShapeName[shapeName] = alphaShapes.TryGetValue(shapeName, out var alphaShape) && alphaShape.EmbeddedDetection is not null
+                    // A mesh a PBR pack already converted (its own diffuse sits under pbr\, next to the pack's
+                    // PBR flag and its _n/_p/_rmaos slots) keeps that diffuse: swapping it for the non-PBR
+                    // "blend" identity would leave a PBR-flagged shape with a plain vanilla albedo, which
+                    // renders dark and shiny for every record that has no Alternate Texture on that shape
+                    // (e.g. the TinyRocks gravel of the dirt cliffs with Vanaheimr). Alpha flip only there.
+                    alphaConversionByShapeName[shapeName] = alphaShapes.TryGetValue(shapeName, out var alphaShape)
+                        && alphaShape.EmbeddedDetection is not null
+                        && !IsUnderPbrFolder(alphaShape.EmbeddedDiffuse)
                         ? alphaShape.EmbeddedDetection.VanillaDerivedDiffusePath
                         : null;
                 }

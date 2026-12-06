@@ -6,6 +6,11 @@ All notable changes to this project are documented here. Format loosely follows
 The history of the two tools this one replaces lives in their own repositories
 (Snow Fixer up to 1.2.14, AutoBlend up to 1.2.12).
 
+## [Unreleased]
+
+### Fixed
+- **Dark, shiny rocks (gravel) with a PBR landscape pack that ships its own converted meshes (e.g. Vanaheimr: dirt cliffs' `TinyRocks`, `rocks01`).** When the diffuse of a shape was already under `pbr\` (the pack's PBR flag and `_n`/`_p`/`_rmaos` slots next to it), the tool replaced it with the non-PBR "blend" path while the PBR flag stayed, so every record without an Alternate Texture on that shape rendered a vanilla albedo as PBR. Such shapes now keep their own diffuse and only get the alpha test -> blend flip. Checked with Vanaheimr + PGPatcher: shapes with the PBR flag but a non-PBR diffuse went from 174 to 44 (the remaining ones are not in meshes written by this tool), and the three dirt cliff records that had no Alternate Texture on `TinyRocks` are fixed.
+
 ## [2.0.2] - 2026-11-22
 
 ### Changed
