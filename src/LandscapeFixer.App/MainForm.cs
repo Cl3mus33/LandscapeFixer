@@ -50,6 +50,9 @@ sealed class MainForm : Form
 
     public bool RelaunchRequested { get; private set; }
 
+    // the process exit code of an --autostart run (Program.Main returns it)
+    public int ExitCode { get; private set; }
+
     public MainForm(SettingsStore store)
     {
         _store = store;
@@ -123,6 +126,22 @@ sealed class MainForm : Form
         _open.Enabled = Directory.Exists(_output.Text);
         _debounce.Tick += (_, _) => { _debounce.Stop(); RefreshProfiles(); };
         FormClosing += OnClosing;
+        if (Program.AutoStart) Shown += async (_, _) => await AutoRunAsync();
+    }
+
+    // --autostart: one run with the saved settings, its messages in %APPDATA%\LandscapeFixer\autostart.log, then close.
+    async Task AutoRunAsync()
+    {
+        ExitCode = await RunAsync();
+        try
+        {
+            var folder = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "LandscapeFixer");
+            Directory.CreateDirectory(folder);
+            File.WriteAllText(Path.Combine(folder, "autostart.log"),
+                $"{DateTime.Now:s} exit code {ExitCode}\r\n{_status.Text}\r\n\r\n{_log.Text}");
+        }
+        catch (Exception log) when (log is IOException or UnauthorizedAccessException) { }
+        Close();
     }
 
     protected override void OnHandleCreated(EventArgs e)
@@ -440,14 +459,15 @@ sealed class MainForm : Form
         _status.Text = text;
     }
 
-    async Task RunAsync()
+    // 0 = done, 1 = stopped on an error, 2 = not started (a setting is missing or wrong)
+    async Task<int> RunAsync()
     {
         Collect();
         var problem = Problem();
         if (problem != null)
         {
             Say(problem, true);
-            return;
+            return 2;
         }
 
         _store.Save(_s);
@@ -482,13 +502,14 @@ sealed class MainForm : Form
             Log("");
             Log(error.ToString());
             _stats.Show(Array.Empty<StatsPanel.Tile>(), T("run.errorHint", "The run stopped on an error."));
-            return;
+            return 1;
         }
 
         _progress.Done();
         Say(string.Format(T("run.done", "Done in {0} s. Enable LandscapeFixer.esp in your plugin list if it isn't already."), (int)clock.Elapsed.TotalSeconds), false);
         _status.ForeColor = Theme.Accent;
         ShowResult(result!);
+        return 0;
     }
 
     string? Problem()
