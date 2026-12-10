@@ -4,9 +4,15 @@ namespace LandscapeFixer.App;
 
 static class Program
 {
+    // --autostart: press Generate as soon as the window is up, with the saved settings, then close.
+    // Exit code 0 = done, 1 = stopped on an error, 2 = the settings don't allow a run (see autostart.log).
+    internal static bool AutoStart { get; private set; }
+
     [STAThread]
-    static void Main()
+    static int Main(string[] args)
     {
+        AutoStart = args.Any(a => string.Equals(a, "--autostart", StringComparison.OrdinalIgnoreCase));
+        var exitCode = 0;
         try
         {
             Application.SetHighDpiMode(HighDpiMode.SystemAware);
@@ -27,12 +33,14 @@ static class Program
                 using var form = new MainForm(store);
                 Application.Run(form);
                 again = form.RelaunchRequested;
+                exitCode = form.ExitCode;
             } while (again);
         }
         catch (Exception e)
         {
             Crash(e);
         }
+        return exitCode;
     }
 
     static void Crash(Exception? e)
@@ -45,7 +53,9 @@ static class Program
         }
         catch (Exception log) when (log is IOException or UnauthorizedAccessException) { }
 
-        MessageBox.Show($"Landscape Fixer stopped on an error:\r\n\r\n{e?.Message}", "Landscape Fixer", MessageBoxButtons.OK, MessageBoxIcon.Error);
+        // nobody is there to close a message box on an unattended run
+        if (!AutoStart)
+            MessageBox.Show($"Landscape Fixer stopped on an error:\r\n\r\n{e?.Message}", "Landscape Fixer", MessageBoxButtons.OK, MessageBoxIcon.Error);
         Environment.Exit(1);
     }
 }
