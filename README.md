@@ -86,6 +86,14 @@ furniture and the like are left alone unless they match a pattern of the **Addit
 Changed your load order? Just run it again — it always starts fresh from what's installed. Suggested
 order: Landscape Fixer → AutoSeasons → PGPatcher → DynDOLOD (skip the ones you don't use).
 
+### Unattended runs
+
+Start it with `--autostart` (in MO2: the executable's Arguments field, or a script that starts it through
+MO2) and it presses Generate as soon as the window is up, with the settings it saved last, then closes.
+No message box is shown. The exit code says how it went: `0` done, `1` stopped on an error, `2` not started
+because a setting is missing or wrong. The run's messages go to `%APPDATA%\LandscapeFixer\autostart.log`;
+the output folder's `LandscapeFixer-log.txt` is written as usual.
+
 ## Building from source
 
 Requirements: Windows, the .NET 9 SDK, and - for the texture tools only - Visual Studio 2022 (MSVC) or the

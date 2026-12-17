@@ -6,6 +6,11 @@ All notable changes to this project are documented here. Format loosely follows
 The history of the two tools this one replaces lives in their own repositories
 (Snow Fixer up to 1.2.14, AutoBlend up to 1.2.12).
 
+## [Unreleased]
+
+### Added
+- **`--autostart`**: presses Generate with the saved settings as soon as the window opens, then closes, for unattended runs (e.g. a script that runs Landscape Fixer, PGPatcher and LOD generation in a row). Exit code 0 = done, 1 = stopped on an error, 2 = not started (a setting is missing or wrong); the messages go to `%APPDATA%\LandscapeFixer\autostart.log`. No message box is shown in this mode, the crash box included.
+
 ## [2.0.3] - 2026-12-06
 
 ### Fixed
