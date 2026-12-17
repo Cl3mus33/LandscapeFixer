@@ -50,6 +50,9 @@ static class Program
             var folder = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "LandscapeFixer");
             Directory.CreateDirectory(folder);
             File.AppendAllText(Path.Combine(folder, "app-crash.log"), $"{DateTime.Now:s} {e}\r\n\r\n");
+            // otherwise the log of the previous unattended run stays and still reads "exit code 0"
+            if (AutoStart)
+                File.WriteAllText(Path.Combine(folder, "autostart.log"), $"{DateTime.Now:s} exit code 1\r\nLandscape Fixer stopped on an error (see app-crash.log):\r\n\r\n{e}");
         }
         catch (Exception log) when (log is IOException or UnauthorizedAccessException) { }
 
