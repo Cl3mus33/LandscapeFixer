@@ -200,29 +200,37 @@ public sealed class ExtractOrchestrator
                 + "scan its own previous output as if it were a real mod, producing incorrect results.");
         }
 
-        // Wipe any previous run's own meshes/plugin before regenerating - this folder is entirely
-        // owned by this tool (never hand-edited), so a stale leftover from an earlier run (e.g. a
-        // record type that used to be scanned but no longer is) would otherwise sit on disk
-        // forever, unreferenced by the fresh ESP but still shipped to players as dead weight.
-        var outputMeshesParent = Path.Combine(_outputFolder, "meshes");
+        // Wipe everything a previous run generated before regenerating - this folder is entirely
+        // owned by this tool (never hand-edited). The textures and the PBR json matter as much as the
+        // meshes: the output loads after the texture packs, so a texture left over from an earlier run
+        // (another pack, another option) still wins over the pack's own file, and a leftover
+        // LandscapeFixer_blend.json is still applied by PG Patcher after the PBR option is unticked.
+        var isPreviousOutput = File.Exists(previousEspPath) || File.Exists(previousLogPath);
 
-        if (Directory.Exists(outputMeshesParent))
+        // "Entirely owned by this tool" only holds if a previous run's own marker is actually there -
+        // otherwise Output Location was pointed at some other folder that just happens to already have
+        // a meshes\ subfolder (any existing mod, or - the exact real report above - the game's own
+        // Data folder), and blindly deleting it would destroy content this tool never created. Refuse
+        // instead of guessing.
+        if (!isPreviousOutput && Directory.Exists(Path.Combine(_outputFolder, "meshes")))
         {
-            // "Entirely owned by this tool" only holds if a previous run's own marker is actually
-            // there - otherwise Output Location was pointed at some other folder that just happens
-            // to already have a meshes\ subfolder (any existing mod, or - the exact real report
-            // above - the game's own Data folder), and blindly deleting it would destroy content
-            // this tool never created. Refuse instead of guessing.
-            if (!File.Exists(previousEspPath) && !File.Exists(previousLogPath))
-            {
-                throw new InvalidOperationException(
-                    $"Output Location ('{_outputFolder}') already has a 'meshes' folder, but no "
-                    + "LandscapeFixer.esp or LandscapeFixer-log.txt from a previous run - this doesn't look like "
-                    + "Landscape Fixer's own output, so refusing to delete it. Point Output Location at an "
-                    + "empty, dedicated folder instead.");
-            }
+            throw new InvalidOperationException(
+                $"Output Location ('{_outputFolder}') already has a 'meshes' folder, but no "
+                + "LandscapeFixer.esp or LandscapeFixer-log.txt from a previous run - this doesn't look like "
+                + "Landscape Fixer's own output, so refusing to delete it. Point Output Location at an "
+                + "empty, dedicated folder instead.");
+        }
 
-            Directory.Delete(outputMeshesParent, recursive: true);
+        if (isPreviousOutput)
+        {
+            foreach (var generated in new[] { "meshes", "textures", "PBRNifPatcher", "PBRTextureSets" })
+            {
+                var path = Path.Combine(_outputFolder, generated);
+                if (Directory.Exists(path))
+                {
+                    Directory.Delete(path, recursive: true);
+                }
+            }
         }
 
         if (File.Exists(previousEspPath))

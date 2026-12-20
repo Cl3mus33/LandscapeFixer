@@ -6,6 +6,11 @@ All notable changes to this project are documented here. Format loosely follows
 The history of the two tools this one replaces lives in their own repositories
 (Snow Fixer up to 1.2.14, AutoBlend up to 1.2.12).
 
+## [Unreleased]
+
+### Fixed
+- **The output folder is now emptied before each run.** Only the meshes and the plugin were removed: the generated textures, `PBRNifPatcher\LandscapeFixer_blend.json` and the `PBRTextureSets` json of an earlier run stayed there, so an old texture could still win over a new texture pack's, and PG Patcher still applied the old PBR json after "Generate PBR slots" was unticked. As before, nothing is deleted unless the folder holds the plugin or the log of a previous run.
+
 ## [2.0.4] - 2026-12-17
 
 ### Added
