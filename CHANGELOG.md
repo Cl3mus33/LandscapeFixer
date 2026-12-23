@@ -6,6 +6,11 @@ All notable changes to this project are documented here. Format loosely follows
 The history of the two tools this one replaces lives in their own repositories
 (Snow Fixer up to 1.2.14, AutoBlend up to 1.2.12).
 
+## [Unreleased]
+
+- A small window shows when a generation succeeds. "Done" closes the app; the title bar cross or Escape only closes that window.
+- German, Spanish, Italian, Portuguese and Turkish are now complete: card titles, buttons, status messages and counters were still in English.
+
 ## [2.0.6] - 2026-12-23
 
 ### Changed

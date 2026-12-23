@@ -56,6 +56,61 @@ sealed class PreferencesForm : Form
     }
 }
 
+// Shown when a run succeeds: "Done" closes the app, the title bar cross or Escape only closes this window.
+sealed class DoneForm : Form
+{
+    public DoneForm(int seconds, int meshesFailed)
+    {
+        Text = "Landscape Fixer";
+        FormBorderStyle = FormBorderStyle.FixedDialog;
+        MaximizeBox = MinimizeBox = false;
+        ShowInTaskbar = false;
+        StartPosition = FormStartPosition.CenterParent;
+        BackColor = Theme.Back;
+        ForeColor = Theme.Text;
+        Font = Dpi.Font("Segoe UI", 9f);
+        AutoScaleMode = AutoScaleMode.None;
+
+        var y = 20;
+        void Add(string text, Color color, Font? font = null)
+        {
+            var label = Widgets.Caption(text);
+            label.ForeColor = color;
+            if (font != null) label.Font = font;
+            label.MaximumSize = new Size(Dpi.P(360), 0); // translations wrap
+            label.Location = new Point(Dpi.P(20), Dpi.P(y));
+            Controls.Add(label);
+            y += (int)Math.Ceiling(label.GetPreferredSize(label.MaximumSize).Height / Dpi.Scale) + 10;
+        }
+
+        Add(Loc.T("done.title", "Generation complete"), Theme.Accent, Dpi.Font("Segoe UI Semibold", 12f));
+        Add(string.Format(Loc.T("done.message", "Done in {0} s. Enable LandscapeFixer.esp in your plugin list if it isn't already."), seconds), Theme.Text);
+        if (meshesFailed > 0)
+            Add(string.Format(Loc.T("done.failed", "Meshes that failed: {0}. Close this window with its cross to read the messages."), meshesFailed), Theme.Orange);
+
+        var done = Widgets.Flat(Loc.T("done.button", "Done"), true);
+        done.Location = new Point(Dpi.P(280), Dpi.P(y + 6));
+        done.Size = Dpi.S(100, 34);
+        done.DialogResult = DialogResult.OK;
+        Controls.Add(done);
+        AcceptButton = done;
+        ClientSize = Dpi.S(400, y + 56);
+    }
+
+    protected override bool ProcessCmdKey(ref Message msg, Keys keyData)
+    {
+        if (keyData != Keys.Escape) return base.ProcessCmdKey(ref msg, keyData);
+        DialogResult = DialogResult.Cancel;
+        return true;
+    }
+
+    protected override void OnHandleCreated(EventArgs e)
+    {
+        base.OnHandleCreated(e);
+        Win.DarkTitleBar(Handle);
+    }
+}
+
 // A list of one entry per line in a window of its own (the auto-generate allowlist is too long for a card).
 sealed class TextListForm : Form
 {

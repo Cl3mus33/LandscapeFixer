@@ -2,7 +2,8 @@
   "_language": "Italiano",
   "common": {
     "browse": "Sfoglia",
-    "cancel": "Annulla"
+    "cancel": "Annulla",
+    "ok": "OK"
   },
   "launcher": {
     "configProfile": {
@@ -11,7 +12,9 @@
       "saveAs": "Salva configurazione con nome...",
       "loadDialogTitle": "Carica configurazione",
       "saveDialogTitle": "Salva configurazione con nome",
-      "fileFilter": "File JSON (*.json)|*.json|Tutti i file (*.*)|*.*"
+      "fileFilter": "File JSON (*.json)|*.json|Tutti i file (*.*)|*.*",
+      "loadFailed": "Impossibile leggere il file come configurazione di Landscape Fixer.",
+      "saveFailed": "Impossibile salvare la configurazione."
     },
     "gameLocation": {
       "label": "Posizione del gioco",
@@ -46,7 +49,8 @@
       "label": "Colori vertice delle mesh",
       "help": "Rimuove la tinta dei colori vertice incorporata nelle mesh della cartella landscape (rocce, scogliere, iceberg, ...), incluse le varianti DLC sotto DLC01\\Landscape\\, DLC02\\Landscape\\, ecc.",
       "none": "Non toccare i colori vertice delle mesh",
-      "snowOnly": "Solo sulle mesh di neve generate"
+      "snowOnly": "Solo sulle mesh di neve generate",
+      "all": "Su tutte le mesh del paesaggio"
     },
     "collisionMaterial": {
       "label": "Suoni dei passi sulla neve nelle parti innevate",
@@ -56,10 +60,14 @@
       "note": "Camminando sulle parti coperte di neve si sente il suono della neve invece di terra o erba."
     },
     "meshBlacklist": {
-      "column": "Regola"
+      "column": "Regola",
+      "label": "Blacklist delle mesh (neve)",
+      "help": "Le mesh che corrispondono a una regola qui non vengono mai copiate dal passaggio neve, una regola per riga. Caratteri jolly (*) ammessi, es. \"*\\trees\\*\"."
     },
     "editorIdKeywords": {
-      "column": "Parola chiave"
+      "column": "Parola chiave",
+      "label": "Parole EditorID escluse (neve)",
+      "help": "Il passaggio neve salta i record il cui EditorID contiene una di queste parole (senza distinzione tra maiuscole e minuscole), una per riga."
     },
     "hideDecalShapes": {
       "label": "Nascondi i sassolini che sfarfallano con gli shader di neve",
@@ -89,7 +97,8 @@
     "startButton": "Avvia",
     "missingGameLocation": {
       "message": "Seleziona la posizione di installazione del tuo gioco.",
-      "title": "Posizione del gioco mancante"
+      "title": "Posizione del gioco mancante",
+      "notSkyrim": "Il percorso del gioco deve essere la cartella di installazione di Skyrim: non contiene Data\\Skyrim.esm."
     },
     "missingOutputLocation": {
       "message": "Seleziona una cartella di output.",
@@ -108,7 +117,33 @@
       "note": "Spuntala se è installato un pacchetto PBR del paesaggio, poi esegui PG Patcher dopo questo tool.",
       "help": "Genera la versione PBR di ogni texture blend e il json che PG Patcher usa per convertirla. Senza spunta, le zone di blend mostrano la texture vanilla a bassa risoluzione.",
       "ask": "Nel tuo load order sono state trovate texture PBR del paesaggio, ma \"Uso un pacchetto di texture PBR per il paesaggio\" non è spuntata.\n\nSpuntarla e generare? (\"No\" genera senza PBR.)",
-      "unattended": "Trovate texture PBR del paesaggio, ma la casella PBR non è spuntata: generato senza PBR."
+      "unattended": "Trovate texture PBR del paesaggio, ma la casella PBR non è spuntata: generato senza PBR.",
+      "leNote": "Non disponibile su Legendary Edition (il PBR richiede Skyrim Special Edition e Community Shaders)."
+    },
+    "subtitle": "Correzioni di neve e blend per le mesh del paesaggio del gioco",
+    "preferences": {
+      "title": "Preferenze",
+      "tooltip": "Preferenze (lingua)"
+    },
+    "mo2Profile": {
+      "label": "Profilo MO2"
+    },
+    "meshAddList": {
+      "label": "Mesh aggiuntive",
+      "help": "Vengono elaborate solo le mesh dentro una cartella landscape (Meshes\\Landscape, Meshes\\DLC01\\Landscape, Meshes\\_ResourcePack\\Landscape, ...). Elenca qui le mesh fuori da queste cartelle da elaborare comunque, un pattern per riga. Caratteri jolly (*) ammessi, es. \"*\\whiterun\\wrterrain\\*\"."
+    },
+    "blendMeshBlacklist": {
+      "label": "Blacklist delle mesh (blend)",
+      "help": "Le mesh che corrispondono a una regola qui non vengono mai modificate dal passaggio blend (ghiaccio, strade, alberi, ...), una regola per riga. Caratteri jolly (*) ammessi."
+    },
+    "blendEditorIdKeywords": {
+      "label": "Parole EditorID escluse (blend)",
+      "help": "Il passaggio blend non modifica mai i record il cui EditorID contiene una di queste parole (senza distinzione tra maiuscole e minuscole), una per riga."
+    },
+    "autoGenerateAllowlist": {
+      "label": "Elenco consentito per la generazione automatica",
+      "editButton": "Modifica elenco...",
+      "help": "Solo per queste texture diffuse di origine (relative a Data, es. \"textures\\landscape\\dirt01.dds\") viene creata automaticamente la versione statics mancante. Caratteri jolly (*) ammessi."
     }
   },
   "progress": {
@@ -123,5 +158,54 @@
       "message": "Generazione completata. Non dimenticare di attivare il plugin di output di Landscape Fixer nell'elenco dei plugin del tuo mod manager, se non è già attivo.",
       "title": "Landscape Fixer"
     }
+  },
+  "done": {
+    "title": "Generazione completata",
+    "message": "Completato in {0} s. Attiva LandscapeFixer.esp nell'elenco dei plugin, se non lo è già.",
+    "failed": "Mesh non riuscite: {0}. Chiudi questa finestra con la X per leggere i messaggi.",
+    "button": "Fatto"
+  },
+  "card": {
+    "setup": {
+      "title": "Impostazioni",
+      "description": "Gioco, mod manager e cartella di output"
+    },
+    "landscape": {
+      "title": "Paesaggio",
+      "description": "Quali mesh vengono modificate e i vertex color"
+    },
+    "blend": {
+      "title": "Blend",
+      "description": "Da alpha test a blend, TextureSet derivati"
+    },
+    "snow": {
+      "title": "Neve",
+      "description": "Correzioni facoltative: parti innevate, ghiacciai e ghiaccio"
+    }
+  },
+  "run": {
+    "ready": "Pronto.",
+    "generate": "Genera",
+    "generating": "Generazione...",
+    "openOutput": "Apri cartella di output",
+    "hint": "Qui compare ciò che ogni esecuzione ha modificato.",
+    "running": "In esecuzione...",
+    "done": "Completato in {0} s. Attiva LandscapeFixer.esp nell'elenco dei plugin, se non lo è già.",
+    "error": "Interrotto per un errore, vedi i messaggi a destra.",
+    "errorHint": "L'esecuzione si è interrotta per un errore.",
+    "nothingToDo": "Non è attivo nulla: spunta Blend o Neve, oppure scegli un'opzione per i vertex color.",
+    "quitWhileRunning": "È in corso un'esecuzione. Uscire comunque? La cartella di output potrebbe restare incompleta.",
+    "tile": {
+      "blend": "Mesh blend",
+      "textureSets": "TextureSet",
+      "snowRecords": "Record neve",
+      "snowMeshes": "Mesh neve",
+      "terrain": "Terreno pulito",
+      "meshColors": "Mesh pulite",
+      "shaders": "Fix shader",
+      "failed": "Mesh non riuscite"
+    },
+    "notes": "{0} nota/e:",
+    "moreNotes": " ... e altre {0} (vedi LandscapeFixer-log.txt nella cartella di output)."
   }
 }

@@ -2,7 +2,8 @@
   "_language": "Deutsch",
   "common": {
     "browse": "Durchsuchen",
-    "cancel": "Abbrechen"
+    "cancel": "Abbrechen",
+    "ok": "OK"
   },
   "launcher": {
     "configProfile": {
@@ -11,7 +12,9 @@
       "saveAs": "Konfiguration speichern unter...",
       "loadDialogTitle": "Konfiguration laden",
       "saveDialogTitle": "Konfiguration speichern unter",
-      "fileFilter": "JSON-Dateien (*.json)|*.json|Alle Dateien (*.*)|*.*"
+      "fileFilter": "JSON-Dateien (*.json)|*.json|Alle Dateien (*.*)|*.*",
+      "loadFailed": "Diese Datei konnte nicht als Landscape-Fixer-Konfiguration gelesen werden.",
+      "saveFailed": "Die Konfiguration konnte nicht gespeichert werden."
     },
     "gameLocation": {
       "label": "Spielort",
@@ -46,7 +49,8 @@
       "label": "Mesh-Vertexfarben",
       "help": "Entfernt eingebrannte Vertexfarben-Tönung auf Meshes im Landscape-Ordner (Felsen, Klippen, Eisberge, ...), einschließlich DLC-Varianten unter DLC01\\Landscape\\, DLC02\\Landscape\\ usw.",
       "none": "Mesh-Vertexfarben nicht anfassen",
-      "snowOnly": "Nur bei den generierten Schnee-Meshes"
+      "snowOnly": "Nur bei den generierten Schnee-Meshes",
+      "all": "Bei allen Landschaftsmeshes"
     },
     "collisionMaterial": {
       "label": "Schnee-Schrittgeräusche auf verschneiten Teilen",
@@ -56,10 +60,14 @@
       "note": "Auf schneebedeckten Teilen klingen Schritte nach Schnee statt nach Erde oder Gras."
     },
     "meshBlacklist": {
-      "column": "Regel"
+      "column": "Regel",
+      "label": "Schnee-Mesh-Blacklist",
+      "help": "Meshes, die hier auf eine Regel passen, werden vom Schnee-Durchgang nie kopiert, eine Regel pro Zeile. Platzhalter (*) erlaubt, z. B. \"*\\trees\\*\"."
     },
     "editorIdKeywords": {
-      "column": "Schlüsselwort"
+      "column": "Schlüsselwort",
+      "label": "Schnee: ausgeschlossene EditorID-Wörter",
+      "help": "Records, deren EditorID eines dieser Wörter enthält (Groß-/Kleinschreibung egal), werden vom Schnee-Durchgang übersprungen, eines pro Zeile."
     },
     "hideDecalShapes": {
       "label": "Kleine Steine ausblenden, die mit Schnee-Shadern flackern",
@@ -89,7 +97,8 @@
     "startButton": "Starten",
     "missingGameLocation": {
       "message": "Bitte wählen Sie den Installationsort Ihres Spiels aus.",
-      "title": "Spielort fehlt"
+      "title": "Spielort fehlt",
+      "notSkyrim": "Der Spielort muss dein Skyrim-Installationsordner sein: Data\\Skyrim.esm fehlt darin."
     },
     "missingOutputLocation": {
       "message": "Bitte wählen Sie einen Ausgabeordner aus.",
@@ -108,7 +117,33 @@
       "note": "Ankreuzen, wenn ein PBR-Landschaftspaket installiert ist, und danach PG Patcher nach diesem Tool ausführen.",
       "help": "Erzeugt die PBR-Version jeder Blend-Textur und die JSON, mit der PG Patcher sie umwandelt. Ohne Haken zeigen die Blend-Bereiche die niedrig aufgelöste Vanilla-Textur.",
       "ask": "In deiner Load Order wurden PBR-Landschaftstexturen gefunden, aber „Ich nutze ein PBR-Landschaftstexturpaket“ ist nicht angekreuzt.\n\nAnkreuzen und generieren? („Nein“ generiert ohne PBR.)",
-      "unattended": "PBR-Landschaftstexturen gefunden, aber das PBR-Kästchen ist nicht angekreuzt: ohne PBR generiert."
+      "unattended": "PBR-Landschaftstexturen gefunden, aber das PBR-Kästchen ist nicht angekreuzt: ohne PBR generiert.",
+      "leNote": "Auf der Legendary Edition nicht verfügbar (PBR benötigt Skyrim Special Edition und Community Shaders)."
+    },
+    "subtitle": "Schnee- und Blend-Korrekturen für die Landschaftsmeshes des Spiels",
+    "preferences": {
+      "title": "Einstellungen",
+      "tooltip": "Einstellungen (Sprache)"
+    },
+    "mo2Profile": {
+      "label": "MO2-Profil"
+    },
+    "meshAddList": {
+      "label": "Zusätzliche Meshes",
+      "help": "Es werden nur Meshes in einem Landscape-Ordner verarbeitet (Meshes\\Landscape, Meshes\\DLC01\\Landscape, Meshes\\_ResourcePack\\Landscape, ...). Trage hier Meshes außerhalb dieser Ordner ein, die trotzdem verarbeitet werden sollen, ein Muster pro Zeile. Platzhalter (*) erlaubt, z. B. \"*\\whiterun\\wrterrain\\*\"."
+    },
+    "blendMeshBlacklist": {
+      "label": "Blend-Mesh-Blacklist",
+      "help": "Meshes, die hier auf eine Regel passen, werden vom Blend-Durchgang nie verändert (Eis, Straßen, Bäume, ...), eine Regel pro Zeile. Platzhalter (*) erlaubt."
+    },
+    "blendEditorIdKeywords": {
+      "label": "Blend: ausgeschlossene EditorID-Wörter",
+      "help": "Records, deren EditorID eines dieser Wörter enthält (Groß-/Kleinschreibung egal), werden vom Blend-Durchgang nie verändert, eines pro Zeile."
+    },
+    "autoGenerateAllowlist": {
+      "label": "Zulassungsliste für automatische Erzeugung",
+      "editButton": "Liste bearbeiten...",
+      "help": "Nur für diese Quell-Diffuse-Texturen (relativ zu Data, z. B. \"textures\\landscape\\dirt01.dds\") wird ein fehlendes Statics-Gegenstück automatisch erzeugt. Platzhalter (*) erlaubt."
     }
   },
   "progress": {
@@ -123,5 +158,54 @@
       "message": "Generierung abgeschlossen. Vergessen Sie nicht, das Ausgabe-Plugin von Landscape Fixer in der Plugin-Liste Ihres Mod-Managers zu aktivieren, falls es noch nicht aktiv ist.",
       "title": "Landscape Fixer"
     }
+  },
+  "done": {
+    "title": "Generierung abgeschlossen",
+    "message": "Fertig in {0} s. Aktiviere LandscapeFixer.esp in deiner Plugin-Liste, falls noch nicht geschehen.",
+    "failed": "Fehlgeschlagene Meshes: {0}. Schließe dieses Fenster über das X, um die Meldungen zu lesen.",
+    "button": "Fertig"
+  },
+  "card": {
+    "setup": {
+      "title": "Einrichtung",
+      "description": "Spiel, Mod-Manager und Ausgabeordner"
+    },
+    "landscape": {
+      "title": "Landschaft",
+      "description": "Welche Meshes bearbeitet werden und die Vertexfarben"
+    },
+    "blend": {
+      "title": "Blend",
+      "description": "Alpha-Test zu Blend, abgeleitete TextureSets"
+    },
+    "snow": {
+      "title": "Schnee",
+      "description": "Optionale Korrekturen für verschneite Teile, Gletscher und Eis"
+    }
+  },
+  "run": {
+    "ready": "Bereit.",
+    "generate": "Generieren",
+    "generating": "Wird generiert...",
+    "openOutput": "Ausgabeordner öffnen",
+    "hint": "Hier erscheint, was jeder Lauf geändert hat.",
+    "running": "Läuft...",
+    "done": "Fertig in {0} s. Aktiviere LandscapeFixer.esp in deiner Plugin-Liste, falls noch nicht geschehen.",
+    "error": "Wegen eines Fehlers abgebrochen, siehe die Meldungen rechts.",
+    "errorHint": "Der Lauf wurde wegen eines Fehlers abgebrochen.",
+    "nothingToDo": "Nichts ist aktiviert: Blend oder Schnee ankreuzen oder eine Vertexfarben-Option wählen.",
+    "quitWhileRunning": "Ein Lauf ist noch aktiv. Trotzdem beenden? Der Ausgabeordner bleibt möglicherweise unvollständig.",
+    "tile": {
+      "blend": "Blend-Meshes",
+      "textureSets": "TextureSets",
+      "snowRecords": "Records (Schnee)",
+      "snowMeshes": "Meshes (Schnee)",
+      "terrain": "Gelände bereinigt",
+      "meshColors": "Meshes bereinigt",
+      "shaders": "Shader-Fixes",
+      "failed": "Meshes mit Fehler"
+    },
+    "notes": "{0} Hinweis(e):",
+    "moreNotes": " ... und {0} weitere (siehe LandscapeFixer-log.txt im Ausgabeordner)."
   }
 }

@@ -13,7 +13,9 @@
       "saveAs": "Save Config As...",
       "loadDialogTitle": "Load Config",
       "saveDialogTitle": "Save Config As",
-      "fileFilter": "JSON files (*.json)|*.json|All files (*.*)|*.*"
+      "fileFilter": "JSON files (*.json)|*.json|All files (*.*)|*.*",
+      "loadFailed": "That file couldn't be read as a Landscape Fixer config.",
+      "saveFailed": "That config couldn't be saved."
     },
     "gameLocation": {
       "label": "Game Location",
@@ -100,7 +102,8 @@
     "startButton": "Start",
     "missingGameLocation": {
       "message": "Please select your game's install location.",
-      "title": "Missing Game Location"
+      "title": "Missing Game Location",
+      "notSkyrim": "Game Location must be your Skyrim install folder: no Data\\Skyrim.esm in it."
     },
     "missingOutputLocation": {
       "message": "Please select an output location.",
@@ -215,6 +218,14 @@
       "meshColors": "Meshes cleaned",
       "shaders": "Shader fixes",
       "failed": "Meshes failed"
-    }
+    },
+    "notes": "{0} note(s):",
+    "moreNotes": " ... and {0} more (see LandscapeFixer-log.txt in the output folder)."
+  },
+  "done": {
+    "title": "Generation complete",
+    "message": "Done in {0} s. Enable LandscapeFixer.esp in your plugin list if it isn't already.",
+    "failed": "Meshes that failed: {0}. Close this window with its cross to read the messages.",
+    "button": "Done"
   }
 }

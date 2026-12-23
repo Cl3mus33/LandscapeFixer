@@ -13,7 +13,9 @@
       "saveAs": "Enregistrer la configuration sous...",
       "loadDialogTitle": "Charger la configuration",
       "saveDialogTitle": "Enregistrer la configuration sous",
-      "fileFilter": "Fichiers JSON (*.json)|*.json|Tous les fichiers (*.*)|*.*"
+      "fileFilter": "Fichiers JSON (*.json)|*.json|Tous les fichiers (*.*)|*.*",
+      "loadFailed": "Ce fichier n'a pas pu être lu comme une configuration Landscape Fixer.",
+      "saveFailed": "La configuration n'a pas pu être enregistrée."
     },
     "gameLocation": {
       "label": "Emplacement du jeu",
@@ -60,12 +62,12 @@
     },
     "meshBlacklist": {
       "label": "Blacklist des meshes (Snow)",
-      "help": "Les meshes correspondant à une règle ici ne sont jamais copiés par la passe Snow. Jokers (*) autorisés, p. ex. « *\\trees\\* ». Clic droit pour ajouter/supprimer des lignes.",
+      "help": "Les meshes correspondant à une règle ici ne sont jamais copiés par la passe Snow. Jokers (*) autorisés, p. ex. « *\\trees\\* ».",
       "column": "Règle"
     },
     "editorIdKeywords": {
       "label": "Mots-clés EditorID exclus (Snow)",
-      "help": "Les records dont l'EditorID contient un de ces mots (insensible à la casse) sont ignorés par la passe Snow - utile pour exclure de faux positifs. Clic droit pour ajouter/supprimer des lignes.",
+      "help": "Les records dont l'EditorID contient un de ces mots (insensible à la casse) sont ignorés par la passe Snow - utile pour exclure de faux positifs.",
       "column": "Mot-clé"
     },
     "hideDecalShapes": {
@@ -100,7 +102,8 @@
     "startButton": "Démarrer",
     "missingGameLocation": {
       "message": "Veuillez sélectionner l'emplacement d'installation de votre jeu.",
-      "title": "Emplacement du jeu manquant"
+      "title": "Emplacement du jeu manquant",
+      "notSkyrim": "L'emplacement du jeu doit être le dossier d'installation de Skyrim : il ne contient pas Data\\Skyrim.esm."
     },
     "missingOutputLocation": {
       "message": "Veuillez sélectionner un dossier de sortie.",
@@ -120,7 +123,7 @@
     },
     "meshAddList": {
       "label": "Meshes supplémentaires",
-      "help": "Seuls les meshes situés dans un dossier landscape (Meshes\\Landscape, Meshes\\DLC01\\Landscape, Meshes\\_ResourcePack\\Landscape, ...) sont traités. Indiquez ici ceux situés hors de ces dossiers à traiter quand même. Jokers (*) autorisés, p. ex. « *\\whiterun\\wrterrain\\* ». Clic droit pour ajouter/supprimer des lignes.",
+      "help": "Seuls les meshes situés dans un dossier landscape (Meshes\\Landscape, Meshes\\DLC01\\Landscape, Meshes\\_ResourcePack\\Landscape, ...) sont traités. Indiquez ici ceux situés hors de ces dossiers à traiter quand même. Jokers (*) autorisés, p. ex. « *\\whiterun\\wrterrain\\* ».",
       "column": "Motif"
     },
     "blend": {
@@ -128,11 +131,11 @@
     },
     "blendMeshBlacklist": {
       "label": "Blacklist des meshes (Blend)",
-      "help": "Les meshes correspondant à une règle ici ne sont jamais modifiés par la passe Blend (glace, routes, arbres, ...). Jokers (*) autorisés. Clic droit pour ajouter/supprimer des lignes."
+      "help": "Les meshes correspondant à une règle ici ne sont jamais modifiés par la passe Blend (glace, routes, arbres, ...). Jokers (*) autorisés."
     },
     "blendEditorIdKeywords": {
       "label": "Mots-clés EditorID exclus (Blend)",
-      "help": "Les records dont l'EditorID contient un de ces mots (insensible à la casse) ne sont jamais touchés par la passe Blend. Clic droit pour ajouter/supprimer des lignes."
+      "help": "Les records dont l'EditorID contient un de ces mots (insensible à la casse) ne sont jamais touchés par la passe Blend."
     },
     "generatePbrSlots": {
       "label": "J'utilise un pack de textures PBR landscape",
@@ -145,7 +148,7 @@
     "autoGenerateAllowlist": {
       "label": "Liste autorisée de génération automatique",
       "editButton": "Modifier la liste...",
-      "help": "Seules ces textures diffuse sources (relatives à Data, p. ex. « textures\\landscape\\dirt01.dds ») reçoivent automatiquement un équivalent statics généré. Jokers (*) autorisés. Clic droit pour ajouter/supprimer des lignes.",
+      "help": "Seules ces textures diffuse sources (relatives à Data, p. ex. « textures\\landscape\\dirt01.dds ») reçoivent automatiquement un équivalent statics généré. Jokers (*) autorisés.",
       "column": "Texture"
     },
     "subtitle": "Correctifs de neige et de blend pour les meshes landscape du jeu",
@@ -215,6 +218,14 @@
       "meshColors": "Meshes nettoyés",
       "shaders": "Correctifs shader",
       "failed": "Meshes échoués"
-    }
+    },
+    "notes": "{0} remarque(s) :",
+    "moreNotes": " ... et {0} de plus (voir LandscapeFixer-log.txt dans le dossier de sortie)."
+  },
+  "done": {
+    "title": "Génération terminée",
+    "message": "Terminé en {0} s. Activez LandscapeFixer.esp dans votre liste de plugins s'il ne l'est pas déjà.",
+    "failed": "Meshes en échec : {0}. Fermez cette fenêtre avec sa croix pour lire les messages.",
+    "button": "Terminé"
   }
 }

@@ -2,7 +2,8 @@
   "_language": "Türkçe",
   "common": {
     "browse": "Gözat",
-    "cancel": "İptal"
+    "cancel": "İptal",
+    "ok": "Tamam"
   },
   "launcher": {
     "configProfile": {
@@ -11,7 +12,9 @@
       "saveAs": "Yapılandırmayı Farklı Kaydet...",
       "loadDialogTitle": "Yapılandırmayı Yükle",
       "saveDialogTitle": "Yapılandırmayı Farklı Kaydet",
-      "fileFilter": "JSON dosyaları (*.json)|*.json|Tüm dosyalar (*.*)|*.*"
+      "fileFilter": "JSON dosyaları (*.json)|*.json|Tüm dosyalar (*.*)|*.*",
+      "loadFailed": "Bu dosya bir Landscape Fixer yapılandırması olarak okunamadı.",
+      "saveFailed": "Yapılandırma kaydedilemedi."
     },
     "gameLocation": {
       "label": "Oyun Konumu",
@@ -46,7 +49,8 @@
       "label": "Mesh Vertex Renkleri",
       "help": "Landscape klasöründeki mesh’lere (kayalar, uçurumlar, buzdağları vb.) gömülü vertex renk tonlamasını temizler; buna DLC01\\Landscape\\, DLC02\\Landscape\\ vb. altındaki DLC varyantları da dahildir.",
       "none": "Mesh vertex renklerine dokunma",
-      "snowOnly": "Yalnızca oluşturulan kar mesh’lerinde"
+      "snowOnly": "Yalnızca oluşturulan kar mesh’lerinde",
+      "all": "Tüm arazi mesh’lerinde"
     },
     "collisionMaterial": {
       "label": "Karlı yerlerde kar ayak sesleri",
@@ -56,10 +60,14 @@
       "note": "Karla kaplı yerlerde yürümek toprak veya çim yerine kar sesi çıkarır."
     },
     "meshBlacklist": {
-      "column": "Kural"
+      "column": "Kural",
+      "label": "Kar Mesh Kara Listesi",
+      "help": "Buradaki bir kurala uyan mesh’ler kar aşamasında asla kopyalanmaz, her satıra bir kural. Joker karakter (*) kullanılabilir, örn. \"*\\trees\\*\"."
     },
     "editorIdKeywords": {
-      "column": "Anahtar Sözcük"
+      "column": "Anahtar Sözcük",
+      "label": "Kar: Hariç Tutulan EditorID Sözcükleri",
+      "help": "EditorID’si bu sözcüklerden birini içeren kayıtlar (büyük/küçük harf duyarsız) kar aşamasında atlanır, her satıra bir sözcük."
     },
     "hideDecalShapes": {
       "label": "Kar shader'larında titreyen küçük taşları gizle",
@@ -89,7 +97,8 @@
     "startButton": "Başlat",
     "missingGameLocation": {
       "message": "Lütfen oyununuzun kurulum konumunu seçin.",
-      "title": "Oyun Konumu Eksik"
+      "title": "Oyun Konumu Eksik",
+      "notSkyrim": "Oyun konumu Skyrim kurulum klasörünüz olmalı: içinde Data\\Skyrim.esm yok."
     },
     "missingOutputLocation": {
       "message": "Lütfen bir çıktı konumu seçin.",
@@ -108,7 +117,33 @@
       "note": "Bir PBR arazi paketi kuruluysa işaretleyin, ardından bu araçtan sonra PG Patcher'ı çalıştırın.",
       "help": "Her blend dokusunun PBR sürümünü ve PG Patcher'ın dönüştürmek için kullandığı json dosyasını üretir. İşaretlenmezse blend alanları düşük çözünürlüklü vanilla dokuyu gösterir.",
       "ask": "Yükleme sıranızda PBR arazi dokuları bulundu, ancak \"PBR arazi doku paketi kullanıyorum\" işaretli değil.\n\nİşaretleyip oluşturulsun mu? (\"Hayır\" PBR olmadan oluşturur.)",
-      "unattended": "PBR arazi dokuları bulundu ama PBR kutusu işaretli değil: PBR olmadan oluşturuldu."
+      "unattended": "PBR arazi dokuları bulundu ama PBR kutusu işaretli değil: PBR olmadan oluşturuldu.",
+      "leNote": "Legendary Edition’da kullanılamaz (PBR için Skyrim Special Edition ve Community Shaders gerekir)."
+    },
+    "subtitle": "Oyunun arazi mesh’leri için kar ve blend düzeltmeleri",
+    "preferences": {
+      "title": "Tercihler",
+      "tooltip": "Tercihler (dil)"
+    },
+    "mo2Profile": {
+      "label": "MO2 Profili"
+    },
+    "meshAddList": {
+      "label": "Ek Mesh’ler",
+      "help": "Yalnızca bir landscape klasöründeki mesh’ler işlenir (Meshes\\Landscape, Meshes\\DLC01\\Landscape, Meshes\\_ResourcePack\\Landscape, ...). Bu klasörlerin dışında olup yine de işlenmesini istediğiniz mesh’leri buraya, her satıra bir kalıp olacak şekilde yazın. Joker karakter (*) kullanılabilir, örn. \"*\\whiterun\\wrterrain\\*\"."
+    },
+    "blendMeshBlacklist": {
+      "label": "Blend Mesh Kara Listesi",
+      "help": "Buradaki bir kurala uyan mesh’ler (buz, yollar, ağaçlar, ...) blend aşamasında asla değiştirilmez, her satıra bir kural. Joker karakter (*) kullanılabilir."
+    },
+    "blendEditorIdKeywords": {
+      "label": "Blend: Hariç Tutulan EditorID Sözcükleri",
+      "help": "EditorID’si bu sözcüklerden birini içeren kayıtlar (büyük/küçük harf duyarsız) blend aşamasında asla değiştirilmez, her satıra bir sözcük."
+    },
+    "autoGenerateAllowlist": {
+      "label": "Otomatik Üretim İzin Listesi",
+      "editButton": "Listeyi Düzenle...",
+      "help": "Yalnızca bu kaynak diffuse dokuları (Data’ya göre, örn. \"textures\\landscape\\dirt01.dds\") için eksik statics eşi otomatik olarak üretilir. Joker karakter (*) kullanılabilir."
     }
   },
   "progress": {
@@ -123,5 +158,54 @@
       "message": "Oluşturma tamamlandı. Henüz etkin değilse Landscape Fixer’ın çıktı eklentisini mod yöneticinizin eklenti listesinden etkinleştirmeyi unutmayın.",
       "title": "Landscape Fixer"
     }
+  },
+  "done": {
+    "title": "Oluşturma tamamlandı",
+    "message": "{0} sn'de tamamlandı. Henüz etkin değilse eklenti listenizde LandscapeFixer.esp'yi etkinleştirin.",
+    "failed": "Başarısız olan mesh sayısı: {0}. Mesajları okumak için bu pencereyi çarpıdan kapatın.",
+    "button": "Bitti"
+  },
+  "card": {
+    "setup": {
+      "title": "Ayarlar",
+      "description": "Oyun, mod yöneticisi ve çıktı klasörü"
+    },
+    "landscape": {
+      "title": "Arazi",
+      "description": "Hangi mesh’lere dokunulacağı ve vertex renkleri"
+    },
+    "blend": {
+      "title": "Blend",
+      "description": "Alpha testten blend’e, türetilmiş TextureSet’ler"
+    },
+    "snow": {
+      "title": "Kar",
+      "description": "İsteğe bağlı düzeltmeler: karlı kısımlar, buzullar ve buz"
+    }
+  },
+  "run": {
+    "ready": "Hazır.",
+    "generate": "Oluştur",
+    "generating": "Oluşturuluyor...",
+    "openOutput": "Çıktı klasörünü aç",
+    "hint": "Her çalıştırmanın neleri değiştirdiği burada görünür.",
+    "running": "Çalışıyor...",
+    "done": "{0} sn'de tamamlandı. Henüz etkin değilse eklenti listenizde LandscapeFixer.esp'yi etkinleştirin.",
+    "error": "Bir hata nedeniyle durdu, sağdaki mesajlara bakın.",
+    "errorHint": "Çalıştırma bir hata nedeniyle durdu.",
+    "nothingToDo": "Hiçbir şey etkin değil: Blend veya Kar’ı işaretleyin ya da bir vertex renk seçeneği seçin.",
+    "quitWhileRunning": "Bir çalıştırma sürüyor. Yine de çıkılsın mı? Çıktı klasörü eksik kalabilir.",
+    "tile": {
+      "blend": "Blend mesh’leri",
+      "textureSets": "TextureSet’ler",
+      "snowRecords": "Kar kayıtları",
+      "snowMeshes": "Kar mesh’leri",
+      "terrain": "Temizlenen arazi",
+      "meshColors": "Temizlenen mesh",
+      "shaders": "Shader düzeltmesi",
+      "failed": "Başarısız mesh"
+    },
+    "notes": "{0} not:",
+    "moreNotes": " ... ve {0} tane daha (çıktı klasöründeki LandscapeFixer-log.txt dosyasına bakın)."
   }
 }

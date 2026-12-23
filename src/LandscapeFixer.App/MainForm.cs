@@ -429,7 +429,7 @@ sealed class MainForm : Form
         var loaded = SettingsStore.ReadFile(dialog.FileName);
         if (loaded == null)
         {
-            Say("That file couldn't be read as a Landscape Fixer config.", true);
+            Say(T("launcher.configProfile.loadFailed", "That file couldn't be read as a Landscape Fixer config."), true);
             return;
         }
         _s = loaded;
@@ -441,7 +441,7 @@ sealed class MainForm : Form
         using var dialog = new SaveFileDialog { Title = T("launcher.configProfile.saveDialogTitle", "Save Config As"), FileName = "LandscapeFixer_config.json", Filter = T("launcher.configProfile.fileFilter", "JSON files (*.json)|*.json|All files (*.*)|*.*") };
         if (dialog.ShowDialog(this) != DialogResult.OK) return;
         Collect();
-        if (!SettingsStore.WriteFile(dialog.FileName, _s)) Say("That config couldn't be saved.", true);
+        if (!SettingsStore.WriteFile(dialog.FileName, _s)) Say(T("launcher.configProfile.saveFailed", "That config couldn't be saved."), true);
     }
 
     void OpenPreferences()
@@ -530,6 +530,13 @@ sealed class MainForm : Form
         Say(string.Format(T("run.done", "Done in {0} s. Enable LandscapeFixer.esp in your plugin list if it isn't already."), (int)clock.Elapsed.TotalSeconds), false);
         _status.ForeColor = Theme.Accent;
         ShowResult(result!);
+
+        // nobody is there to click on an unattended run: AutoRunAsync closes the window itself
+        if (!Program.AutoStart)
+        {
+            using var done = new DoneForm((int)clock.Elapsed.TotalSeconds, result!.MeshesFailed);
+            if (done.ShowDialog(this) == DialogResult.OK) Close();
+        }
         return 0;
     }
 
@@ -558,7 +565,7 @@ sealed class MainForm : Form
     {
         if (_s.GameLocation == "") return T("launcher.missingGameLocation.message", "Please select your game's install location.");
         if (!File.Exists(Path.Combine(_s.GameLocation, "Data", "Skyrim.esm")))
-            return "Game Location must be your Skyrim install folder: no Data\\Skyrim.esm in it.";
+            return T("launcher.missingGameLocation.notSkyrim", "Game Location must be your Skyrim install folder: no Data\\Skyrim.esm in it.");
         if (_s.OutputLocation == "") return T("launcher.missingOutputLocation.message", "Please select an output location.");
         if (_s.ModManager == ModManagerType.ModOrganizer2 && _s.Mo2InstancePath == "") return T("launcher.missingMo2Instance.message", "Please select your Mod Organizer 2 instance folder.");
         if (_s.ModManager == ModManagerType.ModOrganizer2 && _s.Mo2ProfileName == "")
@@ -605,9 +612,9 @@ sealed class MainForm : Form
         if (r.Diagnostics.Count > 0)
         {
             Log("");
-            Log($"{r.Diagnostics.Count} note(s):");
+            Log(string.Format(T("run.notes", "{0} note(s):"), r.Diagnostics.Count));
             foreach (var line in r.Diagnostics.Take(25)) Log(" - " + line);
-            if (r.Diagnostics.Count > 25) Log($" ... and {r.Diagnostics.Count - 25} more (see LandscapeFixer-log.txt in the output folder).");
+            if (r.Diagnostics.Count > 25) Log(string.Format(T("run.moreNotes", " ... and {0} more (see LandscapeFixer-log.txt in the output folder)."), r.Diagnostics.Count - 25));
         }
     }
 
