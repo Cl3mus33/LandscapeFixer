@@ -49,10 +49,11 @@
       "snowOnly": "Apenas nas meshes de neve geradas"
     },
     "collisionMaterial": {
-      "label": "Material de Colisão (Sons de Passos)",
+      "label": "Sons de passos na neve nas partes nevadas",
       "help": "Remapeia os materiais de colisão das meshes de neve geradas para o equivalente de neve (atualmente apenas Terra/Grama -> Neve) para que o som dos passos corresponda ao visual nevado. Funciona por chunk de colisão, então materiais não relacionados na mesma mesh não são alterados.",
-      "none": "Não alterar os materiais de colisão",
-      "snowOnly": "Aplicar nas meshes de neve geradas"
+      "none": "Manter os sons de passos originais",
+      "snowOnly": "Usar sons de passos na neve",
+      "note": "Andar nas partes cobertas de neve soa como neve em vez de terra ou grama."
     },
     "meshBlacklist": {
       "column": "Regra"
@@ -61,13 +62,16 @@
       "column": "Palavra-chave"
     },
     "hideDecalShapes": {
-      "label": "Ocultar shapes de decalque",
-      "help": "Evita z-fighting com os próprios shaders de neve dinâmica do Skyrim, que também são baseados em decal, ocultando qualquer shape texturizada com \"Rocks01\"/\"SnowRocks01\", apenas em meshes de montanha/rocha/tundra. Oculta a shape em vez de excluí-la, então nenhuma alteração no plugin é necessária. Não afeta meshes DirtCliffs."
+      "label": "Ocultar pedrinhas que piscam com shaders de neve",
+      "help": "Evita z-fighting com os próprios shaders de neve dinâmica do Skyrim, que também são baseados em decal, ocultando qualquer shape texturizada com \"Rocks01\"/\"SnowRocks01\", apenas em meshes de montanha/rocha/tundra. Oculta a shape em vez de excluí-la, então nenhuma alteração no plugin é necessária. Não afeta meshes DirtCliffs.",
+      "note": "Marque se você usa um shader de neve dinâmica e vê rochas ou montanhas nevadas piscando.",
+      "checkbox": "Ocultar esses pequenos detalhes de rocha"
     },
     "removeIceSnowMaterial": {
-      "label": "Material de neve no gelo",
-      "checkbox": "Remover o material de neve de geleira dos statics",
-      "help": "Remove o Material Object SnowMaterialGlacier / SnowMaterialGlacierSlab de todos os statics que o usam, para que nenhuma neve seja projetada sobre geleiras e gelo. Altera apenas o LandscapeFixer.esp - nenhuma mesh é modificada e o material de shader próprio do gelo é mantido."
+      "label": "Sem neve em geleiras e gelo",
+      "checkbox": "Remover a neve das geleiras e do gelo",
+      "help": "Remove o Material Object SnowMaterialGlacier / SnowMaterialGlacierSlab de todos os statics que o usam, para que nenhuma neve seja projetada sobre geleiras e gelo. Altera apenas o LandscapeFixer.esp - nenhuma mesh é modificada e o material de shader próprio do gelo é mantido.",
+      "note": "Marque para deixar o gelo exposto: geleiras e icebergs deixam de ter neve por cima."
     },
     "tab": {
       "general": "Geral",
@@ -98,6 +102,13 @@
     "missingMo2Profile": {
       "message": "Nenhum perfil do MO2 está selecionado. Verifique se o caminho da instância do MO2 aponta para a sua instância (a pasta que contém o ModOrganizer.ini, ou a que contém seus mods e perfis) e escolha um perfil.",
       "title": "Perfil do MO2 ausente"
+    },
+    "generatePbrSlots": {
+      "label": "Uso um pacote de texturas PBR de paisagem",
+      "note": "Marque se houver um pacote PBR de paisagem instalado e rode o PG Patcher depois desta ferramenta.",
+      "help": "Gera a versão PBR de cada textura blend e o json que o PG Patcher usa para convertê-la. Desmarcado, as áreas de blend mostram a textura vanilla de baixa resolução.",
+      "ask": "Foram encontradas texturas PBR de paisagem no seu load order, mas \"Uso um pacote de texturas PBR de paisagem\" não está marcado.\n\nMarcar e gerar? (\"Não\" gera sem PBR.)",
+      "unattended": "Texturas PBR de paisagem encontradas, mas a caixa PBR não está marcada: gerado sem PBR."
     }
   },
   "progress": {

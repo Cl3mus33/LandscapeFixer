@@ -6,6 +6,12 @@ All notable changes to this project are documented here. Format loosely follows
 The history of the two tools this one replaces lives in their own repositories
 (Snow Fixer up to 1.2.14, AutoBlend up to 1.2.12).
 
+## [Unreleased]
+
+### Changed
+- **The PBR box is now "I use a PBR landscape texture pack"** and sits in the Setup card, with a line that says when to tick it. If loose PBR landscape textures are in the load order and the box is not ticked, Generate asks first (an `--autostart` run only writes it in the log).
+- **Snow options renamed, each with a plain explanation under it**: "Snow footstep sounds on snowy parts", "Hide small rocks that flicker with snow shaders", "No snow on glaciers and ice". The settings themselves are unchanged.
+
 ## [2.0.5] - 2026-12-20
 
 ### Fixed

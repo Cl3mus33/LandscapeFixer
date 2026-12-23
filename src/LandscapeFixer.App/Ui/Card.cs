@@ -171,6 +171,19 @@ sealed class Stack
         return label;
     }
 
+    // A dim line that says in plain words what an option does, wrapped to the card's width.
+    public Label Note(string text)
+    {
+        var label = Widgets.Caption(text);
+        label.Font = Dpi.Font("Segoe UI", 9f); // set here: the card has no parent yet to inherit it from
+        label.MaximumSize = new Size(Dpi.P(Width - 28), 0);
+        label.Location = Dpi.P(14, _y);
+        _host.Controls.Add(label);
+        var height = label.GetPreferredSize(label.MaximumSize).Height;
+        _y += (int)Math.Ceiling(height / Dpi.Scale) + 6;
+        return label;
+    }
+
     public T Add<T>(T control, int height, int width = 0, int x = 14) where T : Control
     {
         control.Location = Dpi.P(x, _y);

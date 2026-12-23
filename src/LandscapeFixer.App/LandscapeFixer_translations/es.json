@@ -49,10 +49,11 @@
       "snowOnly": "Solo en los meshes de nieve generados"
     },
     "collisionMaterial": {
-      "label": "Material de Colisión (Sonidos de Pasos)",
+      "label": "Sonidos de pasos de nieve en las partes nevadas",
       "help": "Reasigna los materiales de colisión de los meshes de nieve generados hacia su equivalente de nieve (actualmente solo Tierra/Hierba -> Nieve) para que el sonido de pasos coincida con el aspecto nevado. Funciona por fragmento de colisión, por lo que los materiales no relacionados en el mismo mesh no se modifican.",
-      "none": "No tocar los materiales de colisión",
-      "snowOnly": "Aplicar en los meshes de nieve generados"
+      "none": "Conservar los sonidos de pasos originales",
+      "snowOnly": "Usar sonidos de pasos de nieve",
+      "note": "Caminar sobre partes cubiertas de nieve suena a nieve en vez de a tierra o hierba."
     },
     "meshBlacklist": {
       "column": "Regla"
@@ -61,13 +62,16 @@
       "column": "Palabra clave"
     },
     "hideDecalShapes": {
-      "label": "Ocultar formas Decal",
-      "help": "Evita el z-fighting con los shaders de nieve dinámica propios de Skyrim, basados en el renderizado de decals, ocultando cualquier forma texturizada con «Rocks01»/«SnowRocks01», solo en mallas de montaña/roca/tundra. Oculta la forma en lugar de eliminarla, por lo que no hace falta modificar el plugin. No afecta a las mallas DirtCliffs."
+      "label": "Ocultar las piedrecitas que parpadean con shaders de nieve",
+      "help": "Evita el z-fighting con los shaders de nieve dinámica propios de Skyrim, basados en el renderizado de decals, ocultando cualquier forma texturizada con «Rocks01»/«SnowRocks01», solo en mallas de montaña/roca/tundra. Oculta la forma en lugar de eliminarla, por lo que no hace falta modificar el plugin. No afecta a las mallas DirtCliffs.",
+      "note": "Márcalo si usas un shader de nieve dinámica y ves parpadeos en rocas o montañas nevadas.",
+      "checkbox": "Ocultar estos pequeños detalles de roca"
     },
     "removeIceSnowMaterial": {
-      "label": "Material de nieve en el hielo",
-      "checkbox": "Quitar el material de nieve de glaciar de los statics",
-      "help": "Elimina el Material Object SnowMaterialGlacier / SnowMaterialGlacierSlab de todos los statics que lo usan, para que no se proyecte nieve sobre glaciares y hielo. Solo modifica LandscapeFixer.esp - no se modifica ningún mesh y se conserva el material de shader propio del hielo."
+      "label": "Sin nieve en glaciares y hielo",
+      "checkbox": "Quitar la nieve de glaciares y hielo",
+      "help": "Elimina el Material Object SnowMaterialGlacier / SnowMaterialGlacierSlab de todos los statics que lo usan, para que no se proyecte nieve sobre glaciares y hielo. Solo modifica LandscapeFixer.esp - no se modifica ningún mesh y se conserva el material de shader propio del hielo.",
+      "note": "Márcalo para ver el hielo desnudo: glaciares e icebergs dejan de tener nieve encima."
     },
     "tab": {
       "general": "General",
@@ -98,6 +102,13 @@
     "missingMo2Profile": {
       "message": "No hay ningún perfil de MO2 seleccionado. Comprueba que la ruta de la instancia de MO2 apunte a tu instancia (la carpeta que contiene ModOrganizer.ini, o la que contiene tus mods y perfiles) y elige un perfil.",
       "title": "Falta el perfil de MO2"
+    },
+    "generatePbrSlots": {
+      "label": "Uso un pack de texturas PBR de paisaje",
+      "note": "Márcalo si tienes instalado un pack PBR de paisaje y ejecuta PG Patcher después de esta herramienta.",
+      "help": "Genera la versión PBR de cada textura blend y el json que PG Patcher usa para convertirla. Sin marcar, las zonas de blend muestran la textura vanilla de baja resolución.",
+      "ask": "Se encontraron texturas PBR de paisaje en tu load order, pero \"Uso un pack de texturas PBR de paisaje\" no está marcado.\n\n¿Marcarla y generar? (\"No\" genera sin PBR.)",
+      "unattended": "Se encontraron texturas PBR de paisaje, pero la casilla PBR no está marcada: generado sin PBR."
     }
   },
   "progress": {

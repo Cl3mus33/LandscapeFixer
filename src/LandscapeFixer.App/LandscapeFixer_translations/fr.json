@@ -52,10 +52,11 @@
       "all": "Sur tous les meshes landscape"
     },
     "collisionMaterial": {
-      "label": "Matériau de Collision (Sons de Pas)",
+      "label": "Bruits de pas de neige sur les parties enneigées",
       "help": "Remappe les matériaux de collision des meshes neige générés vers leur équivalent neige (actuellement uniquement Terre/Herbe -> Neige) afin que le son des pas corresponde au visuel enneigé. Fonctionne par chunk de collision, donc les matériaux sans rapport dans le même mesh ne sont pas touchés.",
-      "none": "Ne pas toucher aux matériaux de collision",
-      "snowOnly": "Appliquer sur les meshes neige générés"
+      "none": "Garder les bruits de pas d'origine",
+      "snowOnly": "Utiliser les bruits de pas de neige",
+      "note": "Marcher sur les parties couvertes de neige fait un bruit de neige au lieu de terre ou d'herbe."
     },
     "meshBlacklist": {
       "label": "Blacklist des meshes (Snow)",
@@ -68,14 +69,16 @@
       "column": "Mot-clé"
     },
     "hideDecalShapes": {
-      "label": "Masquer les shapes Decal",
-      "checkbox": "Masquer les shapes decal Rocks01/SnowRocks01",
-      "help": "Évite le z-fighting avec les shaders de neige dynamique de Skyrim, eux-mêmes basés sur le rendu decal, en masquant toute shape texturée avec « Rocks01 »/« SnowRocks01 », uniquement sur les meshes montagnes/rochers/toundra. Masque la shape au lieu de la supprimer, donc aucune modification du plugin n'est nécessaire. N'affecte pas les meshes DirtCliffs."
+      "label": "Masquer les petits cailloux qui scintillent avec les shaders de neige",
+      "checkbox": "Masquer ces petits détails rocheux",
+      "help": "Évite le z-fighting avec les shaders de neige dynamique de Skyrim, eux-mêmes basés sur le rendu decal, en masquant toute shape texturée avec « Rocks01 »/« SnowRocks01 », uniquement sur les meshes montagnes/rochers/toundra. Masque la shape au lieu de la supprimer, donc aucune modification du plugin n'est nécessaire. N'affecte pas les meshes DirtCliffs.",
+      "note": "À cocher si vous utilisez un shader de neige dynamique et voyez les rochers ou montagnes enneigés scintiller."
     },
     "removeIceSnowMaterial": {
-      "label": "Matériau de neige sur la glace",
-      "checkbox": "Retirer le matériau de neige des glaciers des statics",
-      "help": "Retire le Material Object SnowMaterialGlacier / SnowMaterialGlacierSlab de tous les statics qui l'utilisent, afin qu'aucune neige ne soit projetée sur les glaciers et la glace. Ne modifie que LandscapeFixer.esp - aucun mesh n'est modifié et le matériau de shader propre à la glace est conservé."
+      "label": "Pas de neige sur les glaciers et la glace",
+      "checkbox": "Retirer la neige des glaciers et de la glace",
+      "help": "Retire le Material Object SnowMaterialGlacier / SnowMaterialGlacierSlab de tous les statics qui l'utilisent, afin qu'aucune neige ne soit projetée sur les glaciers et la glace. Ne modifie que LandscapeFixer.esp - aucun mesh n'est modifié et le matériau de shader propre à la glace est conservé.",
+      "note": "À cocher pour garder la glace nue : plus de neige par-dessus les glaciers et les icebergs."
     },
     "tab": {
       "general": "Général",
@@ -132,9 +135,12 @@
       "help": "Les records dont l'EditorID contient un de ces mots (insensible à la casse) ne sont jamais touchés par la passe Blend. Clic droit pour ajouter/supprimer des lignes."
     },
     "generatePbrSlots": {
-      "label": "Générer les slots PBR",
-      "help": "Nécessaire quand un pack de textures PBR est installé : génère la version PBR de chaque texture blend et le json que PG Patcher utilise pour la convertir. Décochée, les zones de blend affichent la texture vanilla basse résolution.",
-      "leNote": "Indisponible en Legendary Edition (le PBR demande Skyrim Special Edition et Community Shaders)."
+      "label": "J'utilise un pack de textures PBR landscape",
+      "help": "Génère la version PBR de chaque texture blend et le json que PG Patcher utilise pour la convertir. Décochée, les zones de blend affichent la texture vanilla basse résolution.",
+      "leNote": "Indisponible en Legendary Edition (le PBR demande Skyrim Special Edition et Community Shaders).",
+      "note": "À cocher si un pack PBR landscape est installé, puis lancez PG Patcher après cet outil.",
+      "ask": "Des textures PBR landscape ont été trouvées dans votre load order, mais « J'utilise un pack de textures PBR landscape » n'est pas cochée.\n\nLa cocher et générer ? (« Non » génère sans PBR.)",
+      "unattended": "Des textures PBR landscape ont été trouvées, mais la case PBR n'est pas cochée : généré sans PBR."
     },
     "autoGenerateAllowlist": {
       "label": "Liste autorisée de génération automatique",
@@ -181,11 +187,11 @@
     },
     "blend": {
       "title": "Blend",
-      "description": "Alpha test vers blend, TextureSets dérivés, PBR"
+      "description": "Alpha test vers blend, TextureSets dérivés"
     },
     "snow": {
       "title": "Neige",
-      "description": "Correctifs des records de neige : collision, decals, glace"
+      "description": "Correctifs optionnels : parties enneigées, glaciers et glace"
     }
   },
   "run": {

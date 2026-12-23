@@ -5,6 +5,7 @@ using LandscapeCommon.Scanning;
 using LandscapeFixer.App.Ui;
 using LandscapeFixer.Core.Configuration;
 using LandscapeFixer.Core.Pipeline;
+using Mutagen.Bethesda;
 
 namespace LandscapeFixer.App;
 
@@ -193,12 +194,14 @@ sealed class MainForm : Form
         st.Caption(T("launcher.gameLocation.label", "Game Location"));
         (_game, _) = st.PathRow(T("launcher.gameLocation.dialogTitle", "Select Game Location"));
 
+        // game type and mod manager side by side, so the card leaves room for the PBR box below
         st.Caption(T("launcher.gameType.label", "Game Type"));
-        _gameType = st.Add(Widgets.Combo(T("launcher.gameType.se", "Skyrim Special Edition"), T("launcher.gameType.le", "Skyrim Legendary Edition")), 26, 300);
+        st.Gap(-22);
+        st.Caption(T("launcher.modManager.label", "Mod Manager")).Left = Dpi.P(314);
+        _gameType = st.Add(Widgets.Combo(T("launcher.gameType.se", "Skyrim Special Edition"), T("launcher.gameType.le", "Skyrim Legendary Edition")), 26, 288);
         _gameType.SelectedIndexChanged += (_, _) => UpdateGameTypeState();
-
-        st.Caption(T("launcher.modManager.label", "Mod Manager"));
-        _manager = st.Add(Widgets.Combo(T("launcher.modManager.none", "None / Vortex"), T("launcher.modManager.mo2", "Mod Organizer 2")), 26, 300);
+        st.Gap(-34);
+        _manager = st.Add(Widgets.Combo(T("launcher.modManager.none", "None / Vortex"), T("launcher.modManager.mo2", "Mod Organizer 2")), 26, 284, 314);
         _manager.SelectedIndexChanged += (_, _) => UpdateMo2State();
 
         _instanceCaption = st.Caption(T("launcher.mo2InstancePath.label", "MO2 Instance Path"));
@@ -211,6 +214,14 @@ sealed class MainForm : Form
         st.Caption(T("launcher.outputLocation.label", "Output Location"));
         (_output, _) = st.PathRow(T("launcher.outputLocation.dialogTitle", "Select Output Location"));
         _output.TextChanged += (_, _) => { if (!_busy) _open.Enabled = Directory.Exists(_output.Text); };
+
+        // here rather than in the Blend card: that one is folded, and a PBR user who misses the box gets non-PBR rocks
+        st.Gap(6);
+        _pbr = Widgets.Check(T("launcher.generatePbrSlots.label", "I use a PBR landscape texture pack"));
+        _tip.SetToolTip(_pbr, T("launcher.generatePbrSlots.help", "Generates the PBR version of each blend texture and the json PG Patcher uses to convert it. Left off, the blend areas show the low-resolution vanilla texture."));
+        st.Add(_pbr, 22);
+        st.Gap(-4);
+        _pbrNote = st.Note(T("launcher.generatePbrSlots.note", "Tick it if a PBR landscape pack is installed, then run PG Patcher after this tool."));
 
         _setupCard.BodyHeight = st.Height;
     }
@@ -244,18 +255,8 @@ sealed class MainForm : Form
 
     void BuildBlend()
     {
-        _blendCard = new Card(T("card.blend.title", "Blend"), T("card.blend.description", "Alpha test to blend, derived TextureSets, PBR"), true, _s.EnableBlend, false);
+        _blendCard = new Card(T("card.blend.title", "Blend"), T("card.blend.description", "Alpha test to blend, derived TextureSets"), true, _s.EnableBlend, false);
         var st = new Stack(_blendCard.Body, CardWidth, _tip);
-
-        _pbr = Widgets.Check(T("launcher.generatePbrSlots.label", "Generate PBR slots"));
-        _tip.SetToolTip(_pbr, T("launcher.generatePbrSlots.help", "Needed when a PBR texture pack is installed: generates the PBR version of each blend texture and the json PG Patcher uses to convert it. Left off, the blend areas show the low-resolution vanilla texture."));
-        st.Add(_pbr, 22);
-        st.Gap(14); // room for the note under the box
-        // PBR needs Community Shaders, which only exists for Skyrim SE: say why the box is off instead of just greying it
-        _pbrNote = Widgets.Caption(T("launcher.generatePbrSlots.leNote", "Not available on Legendary Edition (PBR needs Skyrim Special Edition and Community Shaders)."));
-        _pbrNote.ForeColor = Theme.Orange;
-        _pbrNote.Location = Dpi.P(36, 0);
-        _blendCard.Body.Controls.Add(_pbrNote);
 
         st.Caption(T("launcher.autoGenerateAllowlist.label", "Auto-Generate Allowlist"), T("launcher.autoGenerateAllowlist.help", "Only these source diffuse textures (relative to Data, e.g. \"textures\\landscape\\dirt01.dds\") get a missing statics sibling synthesized automatically. Wildcards (*) allowed."));
         var edit = Widgets.Flat(T("launcher.autoGenerateAllowlist.editButton", "Edit Allowlist..."), false);
@@ -277,21 +278,24 @@ sealed class MainForm : Form
 
     void BuildSnow()
     {
-        _snowCard = new Card(T("card.snow.title", "Snow"), T("card.snow.description", "Snow record fixes: collision, decals, ice"), true, _s.EnableSnow, false);
+        _snowCard = new Card(T("card.snow.title", "Snow"), T("card.snow.description", "Optional fixes for snowy parts, glaciers and ice"), true, _s.EnableSnow, false);
         var st = new Stack(_snowCard.Body, CardWidth, _tip);
 
-        st.Caption(T("launcher.collisionMaterial.label", "Collision Material (Footstep Sounds)"), T("launcher.collisionMaterial.help", "Remaps collision materials on the generated snow meshes toward their snow equivalent (currently just Dirt/Grass -> Snow) so footstep sounds match the snowy visual."));
+        st.Caption(T("launcher.collisionMaterial.label", "Snow footstep sounds on snowy parts"), T("launcher.collisionMaterial.help", "Remaps collision materials on the generated snow meshes toward their snow equivalent (currently just Dirt/Grass -> Snow) so footstep sounds match the snowy visual."));
+        st.Note(T("launcher.collisionMaterial.note", "Walking on snow-covered parts sounds like snow instead of dirt or grass."));
         (_, _collision) = RadioGroup(st, new[]
         {
-            T("launcher.collisionMaterial.none", "Don't touch collision materials"),
-            T("launcher.collisionMaterial.snowOnly", "Apply on the generated snow meshes"),
+            T("launcher.collisionMaterial.none", "Keep the original footstep sounds"),
+            T("launcher.collisionMaterial.snowOnly", "Use snow footstep sounds"),
         });
 
-        st.Caption(T("launcher.hideDecalShapes.label", "Hide Decal Shapes"), T("launcher.hideDecalShapes.help", "Avoids z-fighting with Skyrim's own decal-based dynamic snow shaders by hiding any shape textured with \"Rocks01\"/\"SnowRocks01\", on mountain/rock/tundra meshes only. Hides the shape instead of deleting it, so no plugin changes are needed."));
-        _hideDecals = st.Add(Widgets.Check(T("launcher.hideDecalShapes.checkbox", "Hide Rocks01/SnowRocks01 decal shapes")), 22);
+        st.Caption(T("launcher.hideDecalShapes.label", "Hide small rocks that flicker with snow shaders"), T("launcher.hideDecalShapes.help", "Avoids z-fighting with Skyrim's own decal-based dynamic snow shaders by hiding any shape textured with \"Rocks01\"/\"SnowRocks01\", on mountain/rock/tundra meshes only. Hides the shape instead of deleting it, so no plugin changes are needed."));
+        st.Note(T("launcher.hideDecalShapes.note", "Tick it if you use a dynamic snow shader and see flickering on snowy rocks and mountains."));
+        _hideDecals = st.Add(Widgets.Check(T("launcher.hideDecalShapes.checkbox", "Hide these small rock details")), 22);
 
-        st.Caption(T("launcher.removeIceSnowMaterial.label", "Ice Snow Material"), T("launcher.removeIceSnowMaterial.help", "Clears the SnowMaterialGlacier / SnowMaterialGlacierSlab Material Object from every static that uses it, so no snow is projected on glaciers and ice. Only changes LandscapeFixer.esp - no mesh is modified."));
-        _removeIce = st.Add(Widgets.Check(T("launcher.removeIceSnowMaterial.checkbox", "Remove the glacier snow material from statics")), 22);
+        st.Caption(T("launcher.removeIceSnowMaterial.label", "No snow on glaciers and ice"), T("launcher.removeIceSnowMaterial.help", "Clears the SnowMaterialGlacier / SnowMaterialGlacierSlab Material Object from every static that uses it, so no snow is projected on glaciers and ice. Only changes LandscapeFixer.esp - no mesh is modified."));
+        st.Note(T("launcher.removeIceSnowMaterial.note", "Tick it if you want bare ice: glaciers and icebergs no longer get snow on top."));
+        _removeIce = st.Add(Widgets.Check(T("launcher.removeIceSnowMaterial.checkbox", "Remove the snow from glaciers and ice")), 22);
 
         st.Caption(T("launcher.meshBlacklist.label", "Snow Mesh Blacklist"), T("launcher.meshBlacklist.help", "Meshes matching a rule here are never copied by the snow pass, one rule per line. Wildcards (*) allowed, e.g. \"*\\trees\\*\"."));
         _snowBlacklist = st.Add(Widgets.Lines(Array.Empty<string>()), 100, CardWidth - 28);
@@ -385,9 +389,11 @@ sealed class MainForm : Form
         var le = _gameType.SelectedIndex == 1;
         if (le) _pbr.Checked = false;
         _pbr.Enabled = !le;
-        _pbrNote.Visible = le;
-        // the note sits right under the box; the rest of the card follows it
-        _pbrNote.Top = _pbr.Bottom + Dpi.P(1);
+        // PBR needs Community Shaders, which only exists for Skyrim SE: say why the box is off instead of just greying it
+        _pbrNote.ForeColor = le ? Theme.Orange : Theme.Dim;
+        _pbrNote.Text = le
+            ? T("launcher.generatePbrSlots.leNote", "Not available on Legendary Edition (PBR needs Skyrim Special Edition and Community Shaders).")
+            : T("launcher.generatePbrSlots.note", "Tick it if a PBR landscape pack is installed, then run PG Patcher after this tool.");
     }
 
     void UpdateMo2State()
@@ -470,9 +476,24 @@ sealed class MainForm : Form
             return 2;
         }
 
+        // the most common mistake: a PBR pack installed and the box left unticked
+        var pbrMissed = _s.EnableBlend && _s.GameType == GameType.SkyrimSE && !_s.GeneratePbrSlots && PbrLandscapeFound();
+        if (pbrMissed && !Program.AutoStart)
+        {
+            var answer = MessageBox.Show(this, T("launcher.generatePbrSlots.ask", "PBR landscape textures were found in your load order, but \"I use a PBR landscape texture pack\" is not ticked.\n\nTick it and generate? (\"No\" generates without PBR.)"),
+                "Landscape Fixer", MessageBoxButtons.YesNoCancel, MessageBoxIcon.Question);
+            if (answer == DialogResult.Cancel) return 2;
+            if (answer == DialogResult.Yes)
+            {
+                _pbr.Checked = true;
+                _s.GeneratePbrSlots = true;
+            }
+        }
+
         _store.Save(_s);
         SetBusy(true);
         _log.Clear();
+        if (pbrMissed && Program.AutoStart) Log(T("launcher.generatePbrSlots.unattended", "PBR landscape textures were found, but the PBR box is not ticked: generated without PBR."));
         _lastLogged = "";
         _progress.Reset();
         _stats.Show(Array.Empty<StatsPanel.Tile>(), T("run.running", "Running..."));
@@ -510,6 +531,27 @@ sealed class MainForm : Form
         _status.ForeColor = Theme.Accent;
         ShowResult(result!);
         return 0;
+    }
+
+    // Loose PBR landscape textures in the game's Data folder or in an enabled mod (a pack shipped as a BSA isn't seen).
+    bool PbrLandscapeFound()
+    {
+        try
+        {
+            var folders = new List<string> { Path.Combine(_s.GameLocation, "Data") };
+            if (_s.ModManager == ModManagerType.ModOrganizer2)
+            {
+                var mo2 = new Mo2InstanceReader(_s.Mo2InstancePath, _s.Mo2ProfileName, GameRelease.SkyrimSE);
+                folders.AddRange(mo2.EnabledModFoldersHighToLowPriority);
+                if (mo2.OverwriteFolder != null) folders.Add(mo2.OverwriteFolder);
+            }
+            return folders.Select(f => Path.Combine(f, "textures", "pbr", "landscape"))
+                .Any(f => Directory.Exists(f) && Directory.EnumerateFiles(f, "*.dds", SearchOption.AllDirectories).Any());
+        }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException or InvalidOperationException or ArgumentException)
+        {
+            return false; // Generate reports the actionable error
+        }
     }
 
     string? Problem()

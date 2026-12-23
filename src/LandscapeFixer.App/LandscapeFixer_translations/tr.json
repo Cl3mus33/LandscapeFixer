@@ -49,10 +49,11 @@
       "snowOnly": "Yalnızca oluşturulan kar mesh’lerinde"
     },
     "collisionMaterial": {
-      "label": "Çarpışma Malzemesi (Ayak Sesi)",
+      "label": "Karlı yerlerde kar ayak sesleri",
       "help": "Oluşturulan kar mesh’lerindeki çarpışma malzemelerini kar karşılıklarına dönüştürür (şu anda yalnızca Toprak/Çimen -> Kar); böylece ayak sesleri karlı görünümle eşleşir. İşlem çarpışma parçası bazında yapılır, bu nedenle aynı mesh’teki ilgisiz malzemeler değiştirilmez.",
-      "none": "Çarpışma malzemelerine dokunma",
-      "snowOnly": "Oluşturulan kar mesh’lerine uygula"
+      "none": "Özgün ayak seslerini koru",
+      "snowOnly": "Kar ayak seslerini kullan",
+      "note": "Karla kaplı yerlerde yürümek toprak veya çim yerine kar sesi çıkarır."
     },
     "meshBlacklist": {
       "column": "Kural"
@@ -61,13 +62,16 @@
       "column": "Anahtar Sözcük"
     },
     "hideDecalShapes": {
-      "label": "Decal Shape'leri Gizle",
-      "help": "Skyrim’in kendi decal tabanlı dinamik kar shader’larıyla z-fighting’i, dokusu \"Rocks01\"/\"SnowRocks01\" olan her shape’i gizleyerek önler - yalnızca dağ/kaya/tundra mesh’lerinde. Shape’i silmek yerine gizler, bu yüzden eklentide herhangi bir değişiklik gerekmez. DirtCliffs mesh’lerini etkilemez."
+      "label": "Kar shader'larında titreyen küçük taşları gizle",
+      "help": "Skyrim’in kendi decal tabanlı dinamik kar shader’larıyla z-fighting’i, dokusu \"Rocks01\"/\"SnowRocks01\" olan her shape’i gizleyerek önler - yalnızca dağ/kaya/tundra mesh’lerinde. Shape’i silmek yerine gizler, bu yüzden eklentide herhangi bir değişiklik gerekmez. DirtCliffs mesh’lerini etkilemez.",
+      "note": "Dinamik kar shader'ı kullanıyor ve karlı kaya ya da dağlarda titreme görüyorsanız işaretleyin.",
+      "checkbox": "Bu küçük kaya ayrıntılarını gizle"
     },
     "removeIceSnowMaterial": {
-      "label": "Buz Kar Materyali",
-      "checkbox": "Buzul kar materyalini static'lerden kaldır",
-      "help": "SnowMaterialGlacier / SnowMaterialGlacierSlab Material Object'ini kullanan tüm static'lerden kaldırır, böylece buzullara ve buza kar yansıtılmaz. Yalnızca LandscapeFixer.esp'yi değiştirir - hiçbir mesh değiştirilmez ve buzun kendi shader materyali korunur."
+      "label": "Buzullarda ve buzda kar olmasın",
+      "checkbox": "Buzullardan ve buzdan karı kaldır",
+      "help": "SnowMaterialGlacier / SnowMaterialGlacierSlab Material Object'ini kullanan tüm static'lerden kaldırır, böylece buzullara ve buza kar yansıtılmaz. Yalnızca LandscapeFixer.esp'yi değiştirir - hiçbir mesh değiştirilmez ve buzun kendi shader materyali korunur.",
+      "note": "Çıplak buz istiyorsanız işaretleyin: buzulların ve aysberglerin üstüne artık kar gelmez."
     },
     "tab": {
       "general": "Genel",
@@ -98,6 +102,13 @@
     "missingMo2Profile": {
       "message": "Hiçbir MO2 profili seçilmedi. MO2 Instance Path'in MO2 örneğinizi gösterdiğinden emin olun (ModOrganizer.ini dosyasını içeren klasör veya mod ve profillerinizin bulunduğu klasör), ardından bir profil seçin.",
       "title": "MO2 Profili Eksik"
+    },
+    "generatePbrSlots": {
+      "label": "PBR arazi doku paketi kullanıyorum",
+      "note": "Bir PBR arazi paketi kuruluysa işaretleyin, ardından bu araçtan sonra PG Patcher'ı çalıştırın.",
+      "help": "Her blend dokusunun PBR sürümünü ve PG Patcher'ın dönüştürmek için kullandığı json dosyasını üretir. İşaretlenmezse blend alanları düşük çözünürlüklü vanilla dokuyu gösterir.",
+      "ask": "Yükleme sıranızda PBR arazi dokuları bulundu, ancak \"PBR arazi doku paketi kullanıyorum\" işaretli değil.\n\nİşaretleyip oluşturulsun mu? (\"Hayır\" PBR olmadan oluşturur.)",
+      "unattended": "PBR arazi dokuları bulundu ama PBR kutusu işaretli değil: PBR olmadan oluşturuldu."
     }
   },
   "progress": {

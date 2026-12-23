@@ -52,10 +52,11 @@
       "all": "On all landscape meshes"
     },
     "collisionMaterial": {
-      "label": "Collision Material (Footstep Sounds)",
+      "label": "Snow footstep sounds on snowy parts",
       "help": "Remaps collision materials on the generated snow meshes toward their snow equivalent (currently just Dirt/Grass -> Snow) so footstep sounds match the snowy visual. Works per collision chunk, so unrelated materials in the same mesh are left alone.",
-      "none": "Don't touch collision materials",
-      "snowOnly": "Apply on the generated snow meshes"
+      "none": "Keep the original footstep sounds",
+      "snowOnly": "Use snow footstep sounds",
+      "note": "Walking on snow-covered parts sounds like snow instead of dirt or grass."
     },
     "meshBlacklist": {
       "label": "Snow Mesh Blacklist",
@@ -68,14 +69,16 @@
       "column": "Keyword"
     },
     "hideDecalShapes": {
-      "label": "Hide Decal Shapes",
-      "checkbox": "Hide Rocks01/SnowRocks01 decal shapes",
-      "help": "Avoids z-fighting with Skyrim's own decal-based dynamic snow shaders by hiding any shape textured with \"Rocks01\"/\"SnowRocks01\", on mountain/rock/tundra meshes only. Hides the shape instead of deleting it, so no plugin changes are needed. Does not affect DirtCliffs meshes."
+      "label": "Hide small rocks that flicker with snow shaders",
+      "checkbox": "Hide these small rock details",
+      "help": "Avoids z-fighting with Skyrim's own decal-based dynamic snow shaders by hiding any shape textured with \"Rocks01\"/\"SnowRocks01\", on mountain/rock/tundra meshes only. Hides the shape instead of deleting it, so no plugin changes are needed. Does not affect DirtCliffs meshes.",
+      "note": "Tick it if you use a dynamic snow shader and see flickering on snowy rocks and mountains."
     },
     "removeIceSnowMaterial": {
-      "label": "Ice Snow Material",
-      "checkbox": "Remove the glacier snow material from statics",
-      "help": "Clears the SnowMaterialGlacier / SnowMaterialGlacierSlab Material Object from every static that uses it, so no snow is projected on glaciers and ice. Only changes LandscapeFixer.esp - no mesh is modified, and the ice's own shader material is left alone."
+      "label": "No snow on glaciers and ice",
+      "checkbox": "Remove the snow from glaciers and ice",
+      "help": "Clears the SnowMaterialGlacier / SnowMaterialGlacierSlab Material Object from every static that uses it, so no snow is projected on glaciers and ice. Only changes LandscapeFixer.esp - no mesh is modified, and the ice's own shader material is left alone.",
+      "note": "Tick it if you want bare ice: glaciers and icebergs no longer get snow on top."
     },
     "tab": {
       "general": "General",
@@ -132,9 +135,12 @@
       "help": "Records whose EditorID contains one of these words (case-insensitive) are never touched by the blend pass. Right click to add/remove rows."
     },
     "generatePbrSlots": {
-      "label": "Generate PBR slots",
-      "help": "Needed when a PBR texture pack is installed: generates the PBR version of each blend texture and the json PG Patcher uses to convert it. Left off, the blend areas show the low-resolution vanilla texture.",
-      "leNote": "Not available on Legendary Edition (PBR needs Skyrim Special Edition and Community Shaders)."
+      "label": "I use a PBR landscape texture pack",
+      "help": "Generates the PBR version of each blend texture and the json PG Patcher uses to convert it. Left off, the blend areas show the low-resolution vanilla texture.",
+      "leNote": "Not available on Legendary Edition (PBR needs Skyrim Special Edition and Community Shaders).",
+      "note": "Tick it if a PBR landscape pack is installed, then run PG Patcher after this tool.",
+      "ask": "PBR landscape textures were found in your load order, but \"I use a PBR landscape texture pack\" is not ticked.\n\nTick it and generate? (\"No\" generates without PBR.)",
+      "unattended": "PBR landscape textures were found, but the PBR box is not ticked: generated without PBR."
     },
     "autoGenerateAllowlist": {
       "label": "Auto-Generate Allowlist",
@@ -181,11 +187,11 @@
     },
     "blend": {
       "title": "Blend",
-      "description": "Alpha test to blend, derived TextureSets, PBR"
+      "description": "Alpha test to blend, derived TextureSets"
     },
     "snow": {
       "title": "Snow",
-      "description": "Snow record fixes: collision, decals, ice"
+      "description": "Optional fixes for snowy parts, glaciers and ice"
     }
   },
   "run": {

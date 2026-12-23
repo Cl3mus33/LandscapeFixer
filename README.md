@@ -41,8 +41,8 @@ Two passes share one scan of your load order and one output plugin:
 - **Makes footsteps match**: Dirt/Grass collision materials of the snow copies become Snow, per
   collision chunk.
 - **Fixes distant snow**: ZBuffer-write / no-fade shader flags on the copies.
-- Optional: **Hide Decal Shapes** (no z-fighting with decal-based dynamic snow shaders) and **Ice Snow
-  Material** (no projected snow on glaciers).
+- Optional: **Hide small rocks that flicker with snow shaders** (no z-fighting with decal-based dynamic
+  snow shaders) and **No snow on glaciers and ice** (no projected snow on them).
 
 ### Scope
 
